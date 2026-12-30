@@ -2,6 +2,13 @@
 
 What happens if the right slide ranks second, a retriever repeats a page or the assistant should decline to answer? This offline scorer tests all three using document IDs and decision labels. No API key, model or private text is required.
 
+## Workflow
+
+![LLM and RAG evaluation workflow](workflow.svg)
+
+A duplicate document takes a slot but earns credit once. Cases with no relevant documents are scored separately.
+
+
 ```sh
 python3 evaluate.py examples.json -k 2
 python3 -m unittest discover -v
