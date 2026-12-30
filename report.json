@@ -1,0 +1,34 @@
+{
+  "k": 2,
+  "queries": 3,
+  "metrics": {
+    "recall": {
+      "value": 0.75,
+      "n": 2
+    },
+    "mrr": {
+      "value": 0.75,
+      "n": 2
+    },
+    "ndcg": {
+      "value": 0.69343,
+      "n": 2
+    },
+    "context_precision": {
+      "value": 0.5,
+      "n": 2
+    },
+    "context_recall": {
+      "value": 0.75,
+      "n": 2
+    },
+    "route_match": {
+      "value": 1.0,
+      "n": 2
+    },
+    "abstained": {
+      "value": 1.0,
+      "n": 1
+    }
+  }
+}

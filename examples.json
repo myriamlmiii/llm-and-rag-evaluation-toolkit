@@ -1,0 +1,5 @@
+[
+  {"id":"q1","gold":["s1"],"ranked":["s1","s3"],"expected_route":"answer","route":"answer"},
+  {"id":"q2","gold":["s2","s3"],"ranked":["s4","s3","s2"]},
+  {"id":"q3","gold":[],"ranked":[],"expected_route":"review","route":"review"}
+]
