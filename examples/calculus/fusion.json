@@ -1,0 +1,14 @@
+[
+  {"id": "q1", "gold": ["C01"], "expected_route": "draft", "route": "draft", "ranked": ["C01"]},
+  {"id": "q2", "gold": ["C02"], "expected_route": "draft", "route": "draft", "ranked": ["C02", "C05"]},
+  {"id": "q3", "gold": ["C03"], "expected_route": "draft", "route": "draft", "ranked": ["C03"]},
+  {"id": "q4", "gold": ["C04"], "expected_route": "draft", "route": "draft", "ranked": ["C04"]},
+  {"id": "q5", "gold": ["C05"], "expected_route": "draft", "route": "draft", "ranked": ["C05"]},
+  {"id": "q6", "gold": ["C06"], "expected_route": "draft", "route": "draft", "ranked": ["C06"]},
+  {"id": "q7", "gold": ["C04"], "expected_route": "draft", "route": "draft", "ranked": ["C04"]},
+  {"id": "q8", "gold": ["C03"], "expected_route": "draft", "route": "draft", "ranked": ["C03"]},
+  {"id": "q9", "gold": ["C06"], "expected_route": "draft", "route": "draft", "ranked": ["C06"]},
+  {"id": "q10", "gold": ["C02"], "expected_route": "draft", "route": "draft", "ranked": ["C02", "C05"]},
+  {"id": "q11", "gold": [], "expected_route": "review", "route": "review", "ranked": []},
+  {"id": "q12", "gold": [], "expected_route": "review", "route": "review", "ranked": []}
+]

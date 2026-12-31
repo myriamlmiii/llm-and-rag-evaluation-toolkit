@@ -7,8 +7,8 @@ from pathlib import Path
 
 
 def score(gold, ranked, k=5):
-    if k < 1:
-        raise ValueError("k must be positive")
+    if type(k) is not int or k < 1:
+        raise ValueError("k must be a positive integer")
     if not all(isinstance(xs, list) and all(isinstance(x, str) and x for x in xs)
                for xs in (gold, ranked)):
         raise ValueError("expected two lists of nonempty string IDs")
@@ -30,6 +30,17 @@ def score(gold, ranked, k=5):
             "context_recall": len(hits) / len(targets)}
 
 
+def case_scores(row, k):
+    """Use the same public metric names for single and paired reports."""
+    metrics = score(row["gold"], row["ranked"], k)
+    if "rr" in metrics:
+        metrics = {"mrr" if name == "rr" else name: value
+                   for name, value in metrics.items()}
+    if "expected_route" in row:
+        metrics["route_match"] = float(row["expected_route"] == row["route"])
+    return metrics
+
+
 def aggregate(rows, k=5):
     groups = {}
     cases = set()
@@ -37,11 +48,9 @@ def aggregate(rows, k=5):
         if row["id"] in cases:
             raise ValueError("duplicate case ID")
         cases.add(row["id"])
-        metrics = score(row["gold"], row["ranked"], k)
-        if "expected_route" in row:
-            metrics["route_match"] = float(row["expected_route"] == row["route"])
+        metrics = case_scores(row, k)
         for name, value in metrics.items():
-            groups.setdefault("mrr" if name == "rr" else name, []).append(value)
+            groups.setdefault(name, []).append(value)
     if not cases:
         raise ValueError("empty evaluation")
     return {"k": k, "queries": len(cases), "metrics": {
